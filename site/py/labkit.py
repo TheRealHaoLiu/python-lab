@@ -502,12 +502,19 @@ def _loop_info(node):
 
 def _run_node(node, ns):
     entry = {"line": node.lineno, "end": node.end_lineno, "out": [], "silent": silent(node), **_loop_info(node)}
+    value = None
     try:
         with Capture() as cap, Budget():
-            exec(compile(ast.Module(body=[node], type_ignores=[]), SCRIPT, "exec"), ns)
+            if entry["silent"]:
+                value = eval(compile(ast.Expression(node.value), SCRIPT, "eval"), ns)
+            else:
+                exec(compile(ast.Module(body=[node], type_ignores=[]), SCRIPT, "exec"), ns)
     except BaseException as e:  # noqa: BLE001
         entry["error"] = fmt_exc(e, SCRIPT)
     entry["out"] = cap.lines()
+    # The print() hint is only for a value the script throws away: a call like greet(who)
+    # that prints and returns None is fine as it is.
+    entry["silent"] = entry["silent"] and not entry["out"] and value is not None
     return entry
 
 
