@@ -5,7 +5,7 @@ Interactive Python homework for a middle-school class, live at
 
 | # | Homework | Page | Notebook |
 |---|---|---|---|
-| 10 | Functions and Modules (function basics and scope, Fibonacci with while and for, default arguments, import math) | [`functions/`](https://therealhaoliu.github.io/python-lab/functions/) (not linked from the landing page yet) | none |
+| 10 | Functions and Modules (function basics and scope, Fibonacci with while and for, default arguments, import math) | [`functions/`](https://therealhaoliu.github.io/python-lab/functions/) | none |
 | 9 | break and continue (squares and Fibonacci, for or while?, break and continue) | [`hw9/`](https://therealhaoliu.github.io/python-lab/hw9/) | none |
 | 8 | Loops (wizard's potion assembly line, magic coin counter, huge hairy pants) | [`hw8/`](https://therealhaoliu.github.io/python-lab/hw8/) | none |
 | 7 | Flow Control (roller coaster height check, joke machine, secret word) | [`hw7/`](https://therealhaoliu.github.io/python-lab/hw7/) | none |
@@ -25,8 +25,7 @@ what every `{…}` became.
 
 `site/functions/` is **Homework 10** (functions and modules), built from the posting. It started as
 a draft written from the book's chapter 7 ahead of the homework (it sat at `/hw9/` until the real
-Homework 9 turned out to be break/continue). It stays off the landing page and `noindex` until it
-is linked. It brings the function-machine picture (`js/app.js` buildFn: pick a function, type the
+Homework 9 turned out to be break/continue). It brings the function-machine picture (`js/app.js` buildFn: pick a function, type the
 arguments, see what the body prints and what the call returns), and its hand-in button saves the
 report as a `.py` file (`data-ext="py"` on `#dl-report`), since the teacher asks for the Python
 script in Google Classroom.
