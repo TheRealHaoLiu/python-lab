@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Security: code runs only in the student's browser, and may only talk to this site.
+     The Python worker is started from a blob: URL so it inherits this policy too. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Homework 11 · Scope, Modules and Recursion</title>
+<meta name="description" content="Homework 11: scope and default arguments, the time and sys modules, turning a block of code into a function, and recursion with factorial and countdown; real Python in the browser.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../css/lab.css?v=__BUILD__">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow"><a href="../">Python Lab</a> · Homework 11</div>
+    <h1><span class="fn">Scope</span>, Modules and Recursion</h1>
+    <p class="lede">A function keeps its own variables to itself, and works out a default value once, when <code>def</code> runs. <code>import</code> borrows a module, a toolbox someone else wrote. And a function can call <em>itself</em>, as long as something tells it when to stop.</p>
+    <div class="idea">
+      <div class="kind-card is-fn">
+        <h3><span class="glyph">=</span> Scope and modules</h3>
+        <div class="demo pre">import time
+
+size = 3
+def shelf(books=size):
+    b = 100
+    print(books)
+
+size = 4
+shelf()
+print(time.strftime('%A'))</div>
+        <ul>
+          <li>A default like <code>books=size</code> is worked out <strong>once</strong>, when the <code>def</code> line runs.</li>
+          <li><code>b = 100</code> inside makes a <strong>local</strong> <code>b</code>; a <code>b</code> outside is a different box.</li>
+          <li><code>import time</code> opens a <strong>module</strong>; <code>time.strftime()</code> uses one tool from it.</li>
+        </ul>
+      </div>
+      <div class="kind-card is-fn">
+        <h3><span class="glyph">↻</span> Recursion</h3>
+        <div class="demo pre">def total(n):
+    if n <= 0:
+        return 0
+    return n + total(n - 1)
+
+print(total(4))</div>
+        <ul>
+          <li>A <strong>recursive</strong> function calls itself with a smaller problem.</li>
+          <li>The <strong>base case</strong> (<code>n &lt;= 0</code>) answers without calling again, so the calls stop.</li>
+          <li><code>total(4)</code> is <code>4 + total(3)</code>, which is <code>3 + total(2)</code>, and so on down to 0.</li>
+        </ul>
+      </div>
+    </div>
+    <ol class="how">
+      <li><b>1</b> Feed the function machine different values and watch what comes back.</li>
+      <li><b>2</b> Try each task in its check box until you get ✓.</li>
+      <li><b>3</b> Write the real answers in <code>homework.py</code> and press Run.</li>
+      <li><b>4</b> Download your homework at the bottom and upload it to Google Classroom.</li>
+    </ol>
+    <div class="py-status" data-py-status data-state="loading">Starting Python…</div>
+    <div class="scoreboard" id="scoreboard"></div>
+  </header>
+
+  <!-- Q1 -->
+  <section class="q" id="q1" data-kind="fn">
+    <div class="q-head"><span class="q-num">Q1</span><h2>Scope &amp; Modules 🔍📦</h2><span class="q-pts" data-pts="q1"></span></div>
+    <p class="story">Part A: a scope puzzle, where a function's own variables live and when a default gets its value. Part B: the time and sys modules.</p>
+    <div class="bench">
+      <div class="bench-top"><span class="label">Explore</span><span class="badge">defaults, local variables, modules</span></div>
+      <div class="fnpic" data-fn="q1"></div>
+      <div class="controls">
+        <button type="button" class="btn" data-run="q1" data-code="shelf()">shelf()</button>
+        <button type="button" class="btn" data-run="q1" data-code="shelf(10)">shelf(10)</button>
+        <button type="button" class="btn" data-run="q1" data-code="print(size)">print(size)</button>
+        <button type="button" class="btn" data-run="q1" data-code="print(b)">print(b)</button>
+        <button type="button" class="btn" data-run="q1" data-code="print(time.strftime('%A'))">print(time.strftime('%A'))</button>
+        <button type="button" class="btn warn" data-run="q1" data-code="print(books)">Try: print(books)</button>
+        <button type="button" class="btn warn" data-run="q1" data-code="strftime('%A')">Try: strftime('%A')</button>
+        <button type="button" class="btn ghost" data-reset="q1">Reset picture</button>
+      </div>
+      <p class="tip"><code>size</code> was 3 when <code>def shelf</code> ran and is 4 now, yet <code>shelf()</code> still shows <code>books = 3</code>: the default was worked out when the function was made. Inside, <code>b = 100</code> is the function's own <code>b</code>, so <code>print(b)</code> outside still shows 7. <code>books</code> only exists inside <code>shelf</code>: outside it is a <strong>NameError</strong>, and so is <code>strftime</code> without <code>time.</code> in front.</p>
+      <div class="shell"><div class="shell-log" data-log="q1" aria-live="polite"></div><div class="shell-in"><span>&gt;&gt;&gt;</span><div class="shell-cm" data-shell="q1" data-ph="try: time.time()" data-label="Python shell for scope and modules"></div></div></div>
+    </div>
+    <div class="work"><ol class="tasks" data-tasks="q1"></ol><div data-editor="q1"></div></div>
+  </section>
+
+  <!-- Q2 -->
+  <section class="q" id="q2" data-kind="fn">
+    <div class="q-head"><span class="q-num">Q2</span><h2>Converting Code to Functions &amp; Recursion 🔁</h2><span class="q-pts" data-pts="q2"></span></div>
+    <p class="story">Part A: wrap a block of code in a function and call it three times. Part B: a function that calls itself.</p>
+    <div class="bench">
+      <div class="bench-top"><span class="label">Explore</span><span class="badge">if inside a function, recursion, the base case</span></div>
+      <div class="fnpic" data-fn="q2"></div>
+      <div class="controls">
+        <button type="button" class="btn" data-run="q2" data-code="ticket(130)">ticket(130)</button>
+        <button type="button" class="btn" data-run="q2" data-code="ticket(90)">ticket(90)</button>
+        <button type="button" class="btn" data-run="q2" data-code="total(4)">total(4)</button>
+        <button type="button" class="btn" data-run="q2" data-code="total(0)">total(0)</button>
+        <button type="button" class="btn warn" data-run="q2" data-code="print(ticket(130))">Try: print(ticket(130))</button>
+        <button type="button" class="btn warn" data-run="q2" data-code="forever(3)">Try: forever(3)</button>
+        <button type="button" class="btn ghost" data-reset="q2">Reset picture</button>
+      </div>
+      <p class="tip"><code>ticket()</code> prints, so <code>print(ticket(130))</code> shows the message and then <code>None</code>. <code>total(4)</code> is 4 + <code>total(3)</code>, which is 3 + <code>total(2)</code>, all the way down to <code>total(0)</code>, the base case, which returns 0 without calling again. <code>forever()</code> has no base case, so it calls itself until Python gives up: <strong>RecursionError</strong>.</p>
+      <div class="shell"><div class="shell-log" data-log="q2" aria-live="polite"></div><div class="shell-in"><span>&gt;&gt;&gt;</span><div class="shell-cm" data-shell="q2" data-ph="try: total(10)" data-label="Python shell for functions and recursion"></div></div></div>
+    </div>
+    <div class="work"><ol class="tasks" data-tasks="q2"></ol><div data-editor="q2"></div></div>
+  </section>
+
+  <!-- Q3 -->
+  <section class="q" id="q3" data-kind="fn">
+    <div class="q-head"><span class="q-num">Q3</span><h2>Bonus Challenge 🎁</h2><span class="bonus">Bonus</span><span class="q-pts" data-pts="q3"></span></div>
+    <p class="story">A recursive countdown. Work out every line before you run it.</p>
+    <div class="bench">
+      <div class="bench-top"><span class="label">Explore</span><span class="badge">a function that prints, then calls itself</span></div>
+      <div class="fnpic" data-fn="q3"></div>
+      <div class="controls">
+        <button type="button" class="btn" data-run="q3" data-code="stairs(2)">stairs(2)</button>
+        <button type="button" class="btn" data-run="q3" data-code="stairs(0)">stairs(0)</button>
+        <button type="button" class="btn ghost" data-reset="q3">Reset picture</button>
+      </div>
+      <p class="tip">Each call prints its floor and then calls <code>stairs</code> with one less. When <code>n</code> reaches 0 it prints the last line and makes no more calls.</p>
+      <div class="shell"><div class="shell-log" data-log="q3" aria-live="polite"></div><div class="shell-in"><span>&gt;&gt;&gt;</span><div class="shell-cm" data-shell="q3" data-ph="try: stairs(5)" data-label="Python shell for the bonus"></div></div></div>
+    </div>
+    <div class="work"><ol class="tasks" data-tasks="q3"></ol><div data-editor="q3"></div></div>
+  </section>
+
+  <section class="handin" id="handin">
+    <h2>Hand in</h2>
+    <p>Save your results and upload your Python script to Google Classroom. One file holds both: your score, every check, your three scripts and what they printed. It re-runs your scripts first, so you get the latest results.</p>
+    <ol class="steps">
+      <li>Type your name below.</li>
+      <li>Press <strong>Download homework.py</strong>.</li>
+      <li>In Google Classroom, open Homework 11, choose <em>Add or create</em> under <em>Your work</em>, pick <em>File</em>, upload the file you downloaded, then press <em>Turn in</em>.</li>
+    </ol>
+    <div class="field"><label for="student-name">Your name</label><input id="student-name" autocomplete="name" placeholder="First and last name"></div>
+    <div class="handin-actions">
+      <button type="button" class="btn big" id="dl-report" data-ext="py">Download homework.py</button>
+      <button type="button" class="btn big" id="copy-report">Copy report</button>
+    </div>
+    <p class="msg" id="report-msg" hidden></p>
+    <p class="tip">If uploading doesn't work, press <em>Copy report</em> and paste it into a private comment on the assignment.</p>
+    <details id="preview-report"><summary>Preview the file</summary><pre class="report" id="report-pre"></pre></details>
+  </section>
+
+  <section class="teacher" id="teacher">
+    <h2>For the teacher</h2>
+    <p>This page follows the Homework 11 posting: Q1 scope and modules (Parts A and B), Q2 converting code to a function and recursion (Parts A and B), and the bonus countdown, at the posted points. The tasks are numbered 1 to 6 within each question.</p>
+    <p>Everything students type runs in real Python 3.12 (CPython compiled for the browser, called Pyodide). Nothing is installed and nothing is sent to a server: the code runs on the student's own computer.</p>
+    <ul>
+      <li><strong>The bonus code.</strong> In the posting, <code>countdown(n - 1)</code> sits level with <code>else:</code>, outside it. Run that way it never stops: after 3, 2, 1 it prints Blastoff! over and over until Python raises a RecursionError. The page shows the version the questions describe, with the call inside <code>else:</code>, which prints 3, 2, 1, Blastoff!.</li>
+      <li><strong>Q1 Part A</strong> is answered in comments. <code>print("a = ", a)</code> prints <code>a =  12</code> (two spaces, since print adds one between items); the page accepts the three lines 12, 5, 9 in order however they are spaced.</li>
+      <li><strong>Q1 task 5</strong> (<code>sys.stdin.readline()</code>). A page can't stop and wait for typing, so the line comes from the <em>input() answer</em> box next to Run, and it is echoed like a terminal shows what you type. As in real Python, the line keeps its newline, so <code>print(line)</code> is followed by an empty line.</li>
+      <li><strong>Q1 task 4.</strong> <code>time.asctime()</code> shows the time on the student's computer.</li>
+      <li><strong>How functions are graded.</strong> For <code>age_check</code> the page looks for the <code>def</code> line, the <code>if</code>/<code>else</code> and both messages; the practice box runs the student's function with ages 5, 9, 10, 11, 13 and 14 so the edges of 10 to 13 are tested. Task 2 needs the three calls, their output in order (headache, Huh?, headache) and a comment saying what each printed.</li>
+      <li>Written answers (Q1 tasks 2, 3 and 6, Q2 tasks 3, 5 and 6, bonus task 2) are for you to grade; the page checks only that the key idea is there. The "list the output" answers (Q1 task 1, Q2 task 4, bonus task 1) are checked against the right lines.</li>
+      <li>Points: Q1 10 + 5 + 5 + 5 + 5 + 10 = 40, Q2 15 + 10 + 5 + 10 + 10 + 10 = 60, bonus 5 + 5. Change them in <code>lesson.js</code>.</li>
+      <li>The downloaded <code>homework.py</code> is plain text: the report at the top as comments, then each script with what it printed. A student could edit it, so pasting its scripts back into this page settles any doubt. Please don't run students' code with Python on your own computer.</li>
+      <li>Progress, code and names are saved in each student's own browser only. Nothing is sent anywhere.</li>
+    </ul>
+  </section>
+</div>
+
+<script src="../js/config.js?v=__BUILD__"></script>
+<script src="../vendor/codemirror.js?v=__BUILD__"></script>
+<script src="lesson.js?v=__BUILD__"></script>
+<script src="../js/app.js?v=__BUILD__"></script>
+</body>
+</html>

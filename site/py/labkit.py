@@ -41,6 +41,41 @@ def _input(prompt=""):
 builtins.input = _input
 
 
+class _Stdin(io.TextIOBase):
+    """sys.stdin for homework.py: sys.stdin.readline() takes the next answer from the same box
+    as input(), echoed like a terminal shows what you type, and keeps its newline like real
+    Python. With no answer left it returns "" (end of input), as readline() does."""
+
+    def readable(self):
+        return True
+
+    def readline(self, size=-1):
+        if INPUTS is None:
+            raise RuntimeError("sys.stdin doesn't work in this box. Put the value straight into your code instead.")
+        if not INPUTS:
+            return ""
+        answer = INPUTS.pop(0)
+        sys.stdout.write(f"{answer}\n")
+        return answer + "\n"
+
+    def read(self, size=-1):
+        out = []
+        while True:
+            line = self.readline()
+            if not line:
+                return "".join(out)
+            out.append(line)
+
+    def readlines(self, hint=-1):
+        return self.read().splitlines(keepends=True)
+
+    def __iter__(self):
+        return iter(self.readlines())
+
+
+sys.stdin = _Stdin()
+
+
 class LoopLimit(Exception):
     """A loop ran far longer than any homework answer should."""
 

@@ -5,6 +5,7 @@ Interactive Python homework for a middle-school class, live at
 
 | # | Homework | Page | Notebook |
 |---|---|---|---|
+| 11 | Scope, Modules and Recursion (scope and default arguments, import time and sys, a block into a function, factorial and countdown) | [`hw11/`](https://therealhaoliu.github.io/python-lab/hw11/) | none |
 | 10 | Functions and Modules (function basics and scope, Fibonacci with while and for, default arguments, import math) | [`hw10/`](https://therealhaoliu.github.io/python-lab/hw10/) | none |
 | 9 | break and continue (squares and Fibonacci, for or while?, break and continue) | [`hw9/`](https://therealhaoliu.github.io/python-lab/hw9/) | none |
 | 8 | Loops (wizard's potion assembly line, magic coin counter, huge hairy pants) | [`hw8/`](https://therealhaoliu.github.io/python-lab/hw8/) | none |
@@ -64,6 +65,7 @@ site/
   hw8/              Homework 8 (for, range(), while, nested loops): step through a loop one turn at a time
   hw9/              Homework 9 (sequences, for vs while, break and continue): the loop picture shows jumps
   hw10/             Homework 10 (functions and modules): the function machine; hand-in saves a .py file
+  hw11/             Homework 11 (scope, modules, recursion): sys.stdin.readline() reads the input() answer box
   functions/        old Homework 10 address: forwards to hw10/
   hw1/ … hw4/       Homeworks 1–4: shell transcript and type badges; variables as labels;
                     %s / .format() / f-string slot machine (js/app.js buildFmt); lists
